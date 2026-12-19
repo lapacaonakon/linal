@@ -1,0 +1,11 @@
+node_modules/
+dist/
+linal-offline.zip
+references/
+
+# Для публикации оставляем только Markdown лекций. Снимки хранятся локально.
+/lectures/**
+!/lectures/**/
+!/lectures/**/*.md
+/practice/
+/photo_*.jpg

@@ -1,0 +1,65 @@
+.lab { border:1px solid var(--line); background:var(--paper); border-radius:14px; overflow:hidden; container-type:inline-size; font-size:14px; }
+.lab-full { position:fixed; inset:0; z-index:20; border-radius:0; overflow:auto; }
+.lab-bar, .plot-footer, .setting-title, .lab button, .choice { display:flex; align-items:center; gap:8px; }
+.lab-bar { border-bottom:1px solid var(--line); padding:10px 14px; color:var(--accent); }
+.lab-bar button, .plot-footer button { flex:none; color:var(--muted); padding:7px; border-radius:7px; }
+.lab button:hover { color:var(--accent); background:var(--bluebg); }
+.lab select { color:var(--ink); background:var(--paper); font-weight:750; border:none; min-width:0; max-width:100%; margin-right:auto; cursor:pointer; font-size:14px; }
+.lab-grid { display:grid; grid-template-columns:minmax(0,1fr) 252px; }
+.plot { min-width:0; display:flex; flex-direction:column; min-height:392px; background:var(--soft); }
+.lab-full .plot { min-height:calc(100dvh - 56px) }
+.formula { font:600 21px/1.4 var(--serif); text-align:center; padding:15px 8px 0; }
+.plot-footer { justify-content:end; padding:6px 12px 10px; font-size:12px; color:var(--muted); }
+.plot-footer span { display:flex; gap:5px; align-items:center; margin-right:auto; }
+.plot-footer button { border:1px solid var(--line); background:var(--paper); font-weight:700; }
+.plot-footer .switch-view { margin-right:auto; color:var(--accent); }
+.lab-settings { padding:18px; border-left:1px solid var(--line); min-width:0; }
+.lab-settings small { display:block; color:var(--muted); font-size:12px; line-height:1.5; margin-bottom:15px; }
+.setting-title { font-size:14px; font-weight:800; margin-bottom:12px; }
+.choice { border:1px solid var(--line); border-radius:8px; padding:3px; gap:2px; font-size:13px; }
+.choice button { flex:1; justify-content:center; padding:5px 2px; border-radius:5px; font-weight:700; }
+.choice [aria-pressed=true] { color:white; background:var(--solid); }
+.clipping { font-size:11px; }
+.lab-settings .setting-title:not(:first-of-type) { margin-top:19px; border-top:1px solid var(--line); padding-top:15px; }
+.param { display:grid; grid-template-columns:51px minmax(0,1fr) 56px; gap:7px; align-items:center; margin:8px 0; font-size:14px; }
+.param b { font-family:var(--serif); font-style:italic; font-size:13px; }
+.param input { background:var(--soft); width:100%; accent-color:var(--solid); min-width:0; color:var(--ink); }
+.param input[type=range] { height:5px; cursor:pointer; }
+.param input[type=number],.param output { font:600 12px var(--sans); text-align:center; padding:4px 0; border:1px solid var(--line); border-radius:6px; appearance:textfield; }
+.param input::-webkit-inner-spin-button { appearance:none; }
+.plane input { accent-color:#ef8b29; }
+.all-params { font-size:12px; color:var(--accent); font-weight:750; margin-top:12px; }
+@container (max-width:635px) {
+  .lab-grid { grid-template-columns:100%; }
+  .lab-settings { border-left:none; border-top:1px solid var(--line); }
+  .lab-full .plot { min-height:55dvh; }
+  .plot { min-height:326px; }
+  .plot-footer span { display:none; }
+  .lab-bar { padding:9px; gap:3px; }
+  .lab-bar select { font-size:13px; }
+  .formula { font-size:18px; }
+  .params { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); column-gap:24px; }
+}
+.quadric {
+  --plot-light:#61bbf5; --plot-mid:#467fdf; --plot-deep:#4443ad; --plot-shade:#1c2e86;
+  --plot-cut:#e8760a; --plot-grid:#d1ddf1; --plot-line:#fbfeff; --plot-rim:#344dbe;
+  width:100%; flex:1; height:0; cursor:grab; touch-action:none; user-select:none;
+  fill:none; stroke-linecap:round; stroke-linejoin:round; text-anchor:middle;
+}
+[data-theme=dark] .quadric {
+  --plot-light:#38c9e9; --plot-mid:#178db6; --plot-deep:#154b70; --plot-shade:#102539;
+  --plot-cut:#ff9e38; --plot-grid:#404345; --plot-line:#c1f8ff; --plot-rim:#70d7f0;
+}
+.quadric:active { cursor:grabbing; }
+.quadric.flat { cursor:default; touch-action:pan-y; }
+.quadric text { font:italic bold 15px var(--serif); fill:currentColor; }
+.quadric .tick,.quadric .plot-note { font:600 11px var(--sans); fill:var(--muted); }
+.quadric .plot-note { font-size:13px; }
+.quadric .grid-floor { stroke:var(--plot-grid); stroke-width:.8; }
+.quadric .mesh { stroke:var(--plot-line); stroke-width:.95; opacity:.55; }
+.quadric .levels { opacity:.33; stroke-width:.8; }
+.quadric .rim { stroke:var(--plot-rim); stroke-width:1.05; }
+.quadric .slice-plane { fill:var(--plot-cut); fill-opacity:.09; stroke:var(--plot-cut); stroke-opacity:.78; stroke-width:1.3; }
+.quadric .base-curve { stroke:var(--paper); stroke-width:2.8; }
+.quadric.flat .base-curve { stroke:var(--accent); }
+.quadric .slice-curve { stroke:var(--plot-cut); stroke-width:3.5; }

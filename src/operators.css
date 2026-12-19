@@ -1,0 +1,55 @@
+.operator-problem {
+  margin-top:15px; display:flex; flex-wrap:wrap; gap:12px 28px;
+  align-items:center; color:var(--body);
+}
+.operator-problem .flow { width:auto; container-type:normal; max-width:100%; }
+.operator-problem .enclosing { cursor:auto !important; }
+.operator-problem .enclosing:hover { outline:0 !important; }
+.operator-problem .flow+div { flex:1 1 260px; max-width:54ch; }
+.operator-problem p { font:400 var(--text-size)/1.42 var(--serif); }
+.operator-problem button { margin-top:9px; color:var(--accent); }
+.rotation-plane {
+  margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center; padding:16px 4% 22px; gap:6%; text-align:center;
+}
+.turn-controls,.rotation-plane figcaption {
+  display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; gap:10px;
+}
+.rotation-plane svg {
+  display:block; width:100%; height:clamp(225px,27cqi,340px); cursor:grab; touch-action:none;
+}
+.rotation-plane svg:active { cursor:grabbing; }
+.rotation-plane text {
+  text-anchor:middle; dominant-baseline:central; font:italic 20px KaTeX_Math,serif;
+  stroke:var(--soft); stroke-width:4px; paint-order:stroke;
+}
+.turn-controls output { display:flex; align-items:center; justify-content:center; gap:9px; font:16px var(--serif); }
+.turn-controls output b { color:var(--accent); font-weight:600; }
+.turn-controls output b+b { color:var(--basis-y); }
+.turn-controls small { font-size:12px; color:var(--muted); }
+.rotation-plane figcaption { gap:18px; text-wrap:balance; }
+.rotation-plane strong { font:650 clamp(22px,2.5cqi,32px)/1.18 var(--serif); }
+.rotation-plane .general-formula { flex-direction:column; gap:8px; }
+.rotation-plane .general-formula .trace-p,.rotation-plane p b:first-child { color:var(--pu); }
+.rotation-plane p b+b { color:var(--or); }
+.rotation-plane p { font:550 clamp(14px,1.5cqi,17px)/1.52 var(--sans); color:var(--body); max-width:39ch; }
+
+/* При сравнении на широком листе оставляем матрицы целиком на своей половине. */
+@container (min-width:900px) {
+  .comparison-frame:has(.rotation-plane) .steps-window.clip-right .steps { margin-left:min(50%,var(--pos)); }
+  .comparison-frame:has(.rotation-plane) .steps-window.clip-left .steps { margin-right:min(50%,100% - var(--pos)); }
+}
+@container (max-width:730px) {
+  .rotation-plane { grid-template-columns:minmax(0,1fr); gap:18px; padding:12px 15px 21px; }
+  .rotation-plane figcaption { gap:10px; }
+  .rotation-plane .general-formula { gap:3px; }
+  .operator-problem { gap:8px 14px; }
+  .operator-problem p { font-size:calc(var(--text-size) - 1px); }
+}
+@container (max-width:460px) {
+  .chapter-practice:has(.rotation-plane) .player { padding-inline:0; }
+  .operator-problem .flow { font-size:16px; }
+  .operator-problem { justify-content:center; }
+  .rotation-plane strong { font-size:20px; }
+  .turn-controls output { font-size:14px; gap:5px; }
+}

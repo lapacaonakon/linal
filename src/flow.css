@@ -1,0 +1,76 @@
+.flow {
+  --math-size:clamp(16px, var(--text-size), 22px);
+  color:var(--body); container-type:inline-size; min-width:0; width:100%;
+}
+.flow-list { margin:0; padding:0; list-style:none; }
+.flow-row {
+  display:grid; align-items:center; grid-template-columns: minmax(145px,21%) minmax(0,1fr);
+  column-gap:22px; row-gap:13px; padding:17px 0;
+}
+.flow-row:first-child { padding-top:3px; }
+.flow-row+.flow-row { border-top:1px solid var(--line); }
+.flow-label { display:flex; gap:9px; font:680 14px/1.5 var(--sans); align-items:baseline; }
+.flow-label span {
+  flex:none; text-align:center; width:24px; line-height:24px; font-size:12px;
+  background:var(--bluebg); color:var(--accent); border-radius:50%;
+}
+.flow-math {
+  min-width:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  row-gap:10px; column-gap:17px; font-size:var(--math-size);
+}
+.flow-term { display:flex; align-items:center; gap:14px; min-width:0; max-width:100%; }
+.flow-term svg { color:var(--faint); }
+.formula-piece { display:block; min-width:0; padding:5px 3px; overflow-x:auto; overflow-y:hidden; }
+.formula-piece .katex { display:block; width:max-content; font-size:1.07em; }
+.flow .trace-r { --tone:var(--basis-x); }
+.flow .trace-g { --tone:var(--basis-y); }
+.flow .trace-b { --tone:var(--basis-z); }
+.flow .trace-p { --tone:var(--pu); }
+.flow .trace-o { --tone:var(--or); }
+.flow .trace-h { --tone:#a52673; outline:1.5px solid var(--tone); outline-offset:1px; font-weight:bold; }
+.flow .trace-h:not(.mtable *) { margin-inline:.17em; }
+[data-theme=dark] .flow .trace-h { --tone:#eb92cc; }
+.flow .trace-x { opacity:.55; text-decoration:line-through; }
+.flow .enclosing:not(.trace-x) {
+  --shade:color-mix(in srgb,var(--tone) 16%,transparent);
+  color:color-mix(in srgb,var(--tone) 78%,var(--ink));
+  background:var(--shade); box-shadow:0 0 0 .08em var(--shade);
+  border-radius:.16em; cursor:pointer; transition:background .12s, box-shadow .12s;
+}
+.flow[data-focus] .enclosing:not(.trace-x) { --shade:transparent; color:inherit; }
+.flow[data-focus=trace-h] .trace-h,.flow[data-focus=trace-r] .trace-r,.flow[data-focus=trace-g] .trace-g,
+.flow[data-focus=trace-b] .trace-b,.flow[data-focus=trace-o] .trace-o,.flow[data-focus=trace-p] .trace-p {
+  --shade:color-mix(in srgb,var(--tone) 26%,transparent); outline:1px solid var(--tone);
+}
+.flow .enclosing:not(.trace-x):hover { outline:1px solid var(--tone); }
+.unpin { margin-inline-start:14px; }
+.player { display:flex; flex-direction:column; align-items:center; padding:20px 28px; gap:14px; }
+.player .flow-list { width:100%; display:grid; align-content:center; min-height:220px; }
+.player .flow-row { grid-template-columns:100%; gap:18px; }
+.player .flow-label { justify-content:center; font-size:16px; }
+.player .flow-label span { display:none; }
+.player .flow-math { font-size:calc(var(--math-size) + 3px); }
+.player-nav { display:flex; align-items:center; gap:14px; font:700 14px var(--sans); }
+.player-nav button { background:var(--paper); border:1px solid var(--line); border-radius:9px; width:34px; height:34px; }
+.steps .flow { margin-bottom:12px; border-bottom:1px solid var(--line); }
+@container (min-width:1160px) {
+  .minor-step { grid-template-columns: minmax(178px,16%) minmax(0,1fr); column-gap:14px; }
+  .minor-step .flow-math { column-gap:8px; }
+  .minor-step .flow-term { gap:9px; }
+  .minor-step .flow-term:first-child { min-width:10em; }
+  .minor-step .flow-term:nth-child(2) { min-width:17em; }
+  .minor-step .flow-term:nth-child(3) { min-width:12em; }
+  .minor-step .flow-term:last-child { min-width:13em; }
+}
+@container (max-width:760px) {
+  .flow-row { grid-template-columns:100%; padding-block:14px; }
+  .flow-math { column-gap:12px; }
+  .flow-term { gap:9px; }
+}
+@container (max-width:460px) {
+  .flow-math,.player .flow-math { font-size:calc(var(--math-size) - 2px); gap:8px 12px; }
+  .minor-step .flow-term { width:100%; justify-content:center; }
+  .flow-label { font-size:13px; }
+  .flow-term { gap:5px; }
+  .flow-term svg { width:14px; }
+}
